@@ -1,15 +1,15 @@
-const CACHE_NAME = 'axolotl-finance-v1';
+const CACHE_NAME = 'axolotl-finance-v2';
 const ASSETS = [
   './',
   './index.html',
-  './css/style.css',
-  './js/app.js',
+  './style.css',
+  './app.js',
   './manifest.json',
-  './assets/logo-axolotl.png',
-  './assets/axolotl-peek.png',
-  './assets/axolotl-coin.png',
-  './assets/sidebar-coral.png',
-  './assets/bg-underwater.svg'
+  './logo-axolotl.png',
+  './axolotl-peek.png',
+  './axolotl-coin.png',
+  './sidebar-coral.png',
+  './bg-underwater.svg'
 ];
 
 self.addEventListener('install', (event) => {
