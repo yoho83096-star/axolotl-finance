@@ -45,7 +45,7 @@ html, body {
   min-height: 100%;
   font-family: var(--font-main);
   color: var(--navy);
-  background: var(--bg-page) url('../assets/bg-underwater.svg') center/cover no-repeat fixed;
+  background: var(--bg-page) url('..bg-underwater.svg') center/cover no-repeat fixed;
   -webkit-font-smoothing: antialiased;
 }
 
