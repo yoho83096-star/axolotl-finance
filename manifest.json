@@ -9,7 +9,7 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./assets/logo-axolotl.png",
+      "src": "./logo-axolotl.png",
       "sizes": "256x256",
       "type": "image/png",
       "purpose": "any maskable"
