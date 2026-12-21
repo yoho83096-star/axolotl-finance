@@ -1,0 +1,18 @@
+{
+  "name": "Axolotl Finance — Catatan Keuangan",
+  "short_name": "Axolotl Finance",
+  "description": "Aplikasi catatan keuangan pastel yang lucu dan praktis untuk mencatat pemasukan, pengeluaran, kategori, dan laporan bulanan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#dce6ff",
+  "theme_color": "#5889f7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/logo-axolotl.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

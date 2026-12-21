@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Axolotl Finance — Catatan Keuangan</title>
+  <meta name="description" content="Aplikasi catatan keuangan pastel yang lucu dan praktis untuk mencatat pemasukan, pengeluaran, kategori, dan laporan bulanan.">
+  <meta name="theme-color" content="#5a8bf7">
+  <link rel="icon" type="image/png" href="assets/logo-axolotl.png">
+  <link rel="apple-touch-icon" href="assets/logo-axolotl.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ========== DESKTOP SIDEBAR ========== -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-top">
+        <div class="brand-box" data-nav="beranda" role="button" tabindex="0" aria-label="Ke Beranda">
+          <div class="brand-logo-wrap">
+            <img src="assets/logo-axolotl.png" alt="Logo Axolotl Finance" class="brand-logo">
+          </div>
+          <h1 class="brand-title">Axolotl<br>Finance</h1>
+          <span class="brand-underline" aria-hidden="true"></span>
+        </div>
+
+        <nav class="side-nav" aria-label="Menu Samping">
+          <button type="button" class="nav-btn active" data-nav="beranda">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.71 2.29a1 1 0 0 0-1.42 0l-8 8A1 1 0 0 0 4 12h1v8a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5h2v5a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-8h1a1 1 0 0 0 .71-1.71z"/></svg>
+            </span>
+            <span>Beranda</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-nav="laporan">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="11" width="4" height="9" rx="1.5"/><rect x="10" y="6" width="4" height="14" rx="1.5"/><rect x="16" y="13" width="4" height="7" rx="1.5"/></svg>
+            </span>
+            <span>Laporan</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-nav="kategori">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM7.5 9A1.5 1.5 0 1 1 9 7.5 1.5 1.5 0 0 1 7.5 9z"/></svg>
+            </span>
+            <span>Kategori</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-nav="pengaturan">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94a7.96 7.96 0 0 0 .06-.94 7.96 7.96 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.18 7.18 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.41h-3.84a.49.49 0 0 0-.49.41l-.36 2.54c-.58.23-1.12.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.96 7.96 0 0 0-.06.94 7.96 7.96 0 0 0 .06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.31-.93c.5.39 1.05.71 1.63.94l.36 2.54c.05.24.25.41.49.41h3.84c.24 0 .44-.17.49-.41l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96c.25.1.54 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/></svg>
+            </span>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-coral-wrap" aria-hidden="true">
+        <img src="assets/sidebar-coral.png" alt="" class="sidebar-coral-img">
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT AREA ========== -->
+    <div class="workspace">
+      <!-- Mobile Header (hidden on desktop) -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="assets/logo-axolotl.png" alt="Logo Axolotl Finance" class="mobile-logo">
+          <span>Axolotl Finance</span>
+        </div>
+        <button type="button" class="bell-btn mobile-bell-trigger" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bell-dot" id="mobileBellDot" hidden></span>
+        </button>
+      </header>
+
+      <!-- Floating Desktop Notification Bell -->
+      <div class="bell-container">
+        <button type="button" class="bell-btn desktop-bell-trigger" id="bellBtn" aria-label="Notifikasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bell-dot" id="bellDot" hidden></span>
+        </button>
+        <div class="notif-popover" id="notifPopover" hidden>
+          <div class="notif-head">
+            <h3>Notifikasi</h3>
+            <button type="button" class="link-btn" id="markReadBtn">Tandai dibaca</button>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+
+      <!-- ===== VIEW 1: BERANDA ===== -->
+      <main class="view active" id="view-beranda">
+        <div class="dashboard-grid">
+          <!-- Center Column -->
+          <section class="center-col">
+            <!-- Hero Greeting + Peeking Axolotl -->
+            <div class="hero-area">
+              <div class="hero-text">
+                <h2 class="hero-title" id="greetingTitle">Halo!</h2>
+                <p class="hero-sub" id="greetingSubtitle">Ayo catat pengeluaran hari ini ✨</p>
+              </div>
+              <div class="hero-mascot-wrap" aria-hidden="true">
+                <svg class="hero-mound" viewBox="0 0 420 110" preserveAspectRatio="none">
+                  <path d="M0 110 C60 65 140 32 230 34 C310 36 375 68 420 110 Z" fill="#4f5d96" opacity="0.72"/>
+                </svg>
+                <img src="assets/axolotl-peek.png" alt="Axolotl Lucu Mengintip" class="hero-axolotl">
+              </div>
+            </div>
+
+            <!-- Saldo Saat Ini Hero Card -->
+            <div class="saldo-card" id="saldoCard" role="button" tabindex="0" aria-label="Lihat detail laporan saldo">
+              <svg class="saldo-waves" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 115 C110 75 210 140 340 102 C465 65 555 110 640 86 L640 160 L0 160 Z" fill="#ffffff" opacity="0.06"/>
+                <path d="M0 135 C140 105 250 155 410 120 C525 96 585 128 640 112 L640 160 L0 160 Z" fill="#2c3568" opacity="0.16"/>
+                <circle cx="88" cy="36" r="14" fill="#ffffff" opacity="0.06"/>
+                <circle cx="520" cy="40" r="18" fill="#ffffff" opacity="0.05"/>
+              </svg>
+              <div class="saldo-wallet-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="16" width="48" height="36" rx="10" fill="#d8e3ff"/>
+                  <path d="M16 16 L40 9 C43.5 8 47 10.5 47.5 14 L48 16 Z" fill="#edf2ff"/>
+                  <rect x="38" y="29" width="19" height="12" rx="5" fill="#9fb5ec"/>
+                  <circle cx="44" cy="35" r="2.6" fill="#4f5d9c"/>
+                </svg>
+              </div>
+              <div class="saldo-info">
+                <span class="saldo-label">Saldo Saat Ini</span>
+                <div class="saldo-amount" id="saldoTotal">Rp 250.000</div>
+              </div>
+              <span class="saldo-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+
+            <!-- 3 Quick Action Buttons -->
+            <div class="action-grid">
+              <button type="button" class="action-card" id="btnQuickIncome">
+                <span class="action-circle circle-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span class="action-label">Tambah<br>Pemasukan</span>
+              </button>
+
+              <button type="button" class="action-card" id="btnQuickExpense">
+                <span class="action-circle circle-coral" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span class="action-label">Tambah<br>Pengeluaran</span>
+              </button>
+
+              <button type="button" class="action-card" data-nav="laporan">
+                <span class="action-bars-icon" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="currentColor">
+                    <rect x="4" y="18" width="6.5" height="14" rx="2.5" fill="#9ea8e4"/>
+                    <rect x="14.5" y="10" width="6.5" height="22" rx="2.5" fill="#7c87cf"/>
+                    <rect x="25" y="5" width="6.5" height="27" rx="2.5" fill="#8b96dc"/>
+                  </svg>
+                </span>
+                <span class="action-label">Lihat<br>Laporan</span>
+              </button>
+            </div>
+
+            <!-- Riwayat Transaksi Section -->
+            <div class="history-section">
+              <div class="section-head">
+                <h3 class="section-title">
+                  <span class="title-badge badge-slate" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="4" opacity="0.9"/><rect x="7.5" y="8" width="9" height="2" rx="1" fill="#fff"/><rect x="7.5" y="12" width="6" height="2" rx="1" fill="#fff"/></svg>
+                  </span>
+                  Riwayat Transaksi
+                </h3>
+                <button type="button" class="see-all-btn" data-nav="laporan">
+                  Lihat Semua
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="glass-card tx-list-card" id="recentTxList"></div>
+            </div>
+          </section>
+
+          <!-- Right Column -->
+          <aside class="right-col">
+            <!-- Ringkasan Bulan Ini Card -->
+            <div class="glass-card summary-card">
+              <div class="card-head">
+                <span class="card-head-icon icon-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <h3>Ringkasan Bulan Ini</h3>
+              </div>
+
+              <div class="summary-mascot-strip">
+                <img src="assets/axolotl-coin.png" alt="Axolotl memeluk koin Rupiah" class="summary-axolotl">
+              </div>
+
+              <div class="summary-rows">
+                <div class="sum-row">
+                  <span class="sum-label"><span class="dot dot-green"></span>Pemasukan</span>
+                  <span class="sum-val val-green" id="sumIncome">Rp 750.000</span>
+                </div>
+                <div class="sum-row">
+                  <span class="sum-label"><span class="dot dot-coral"></span>Pengeluaran</span>
+                  <span class="sum-val val-coral" id="sumExpense">Rp 500.000</span>
+                </div>
+                <div class="sum-divider"></div>
+                <div class="sum-row sum-row-total">
+                  <span class="sum-label">
+                    <span class="coins-icon" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none">
+                        <ellipse cx="16" cy="23" rx="10" ry="4" fill="#f3a844"/>
+                        <path d="M6 19 v4 c0 2.2 4.5 4 10 4 s10-1.8 10-4 v-4" fill="#f7be59"/>
+                        <ellipse cx="16" cy="18" rx="10" ry="4" fill="#ffd676"/>
+                        <path d="M6 14 v4 c0 2.2 4.5 4 10 4 s10-1.8 10-4 v-4" fill="#f5b44a"/>
+                        <ellipse cx="16" cy="13" rx="10" ry="4" fill="#ffe18b" stroke="#e9a13b" stroke-width="1"/>
+                      </svg>
+                    </span>
+                    Sisa Saldo
+                  </span>
+                  <span class="sum-val val-total" id="sumBalance">Rp 250.000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kategori Pengeluaran Card -->
+            <div class="glass-card category-card">
+              <div class="card-head">
+                <span class="card-head-icon icon-blue-pie" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2 0v9h9c-.47-4.72-4.28-8.53-9-9zm0 11v9c4.72-.47 8.53-4.28 9-9h-9z"/></svg>
+                </span>
+                <h3>Kategori Pengeluaran</h3>
+              </div>
+
+              <div class="pie-layout">
+                <div class="pie-wrap" id="pieWrap">
+                  <svg id="pieChartSvg" viewBox="0 0 180 180" class="pie-svg" role="img" aria-label="Diagram kategori pengeluaran"></svg>
+                  <div class="pie-tooltip" id="pieTooltip" hidden></div>
+                </div>
+                <ul class="pie-legend" id="pieLegend"></ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- ===== VIEW 2: LAPORAN ===== -->
+      <main class="view" id="view-laporan">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Laporan Keuangan</h2>
+            <p class="page-sub">Pantau arus kas, grafik, dan riwayat lengkap transaksi kamu</p>
+          </div>
+          <div class="page-actions">
+            <select id="reportMonthFilter" class="pill-select" aria-label="Pilih bulan laporan"></select>
+            <button type="button" class="btn-soft" id="exportCsvBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+            <button type="button" class="btn-primary" id="btnAddFromReport">+ Catat Transaksi</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Total Pemasukan</span>
+            <strong class="kpi-value val-green" id="repIncome">Rp 0</strong>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Total Pengeluaran</span>
+            <strong class="kpi-value val-coral" id="repExpense">Rp 0</strong>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Sisa Saldo</span>
+            <strong class="kpi-value val-total" id="repBalance">Rp 0</strong>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Rasio Tabungan</span>
+            <strong class="kpi-value val-blue" id="repRatio">0%</strong>
+          </div>
+        </div>
+
+        <div class="report-charts-grid">
+          <div class="glass-card chart-card">
+            <div class="card-head">
+              <h3>Perbandingan Pemasukan &amp; Pengeluaran</h3>
+            </div>
+            <div class="bar-chart-wrap" id="barChartWrap">
+              <svg id="barChartSvg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet"></svg>
+              <div class="chart-legend-inline">
+                <span><i class="dot dot-green"></i> Pemasukan</span>
+                <span><i class="dot dot-coral"></i> Pengeluaran</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <div class="card-head">
+              <h3>Distribusi Pengeluaran</h3>
+            </div>
+            <div class="pie-layout pie-layout-report">
+              <div class="pie-wrap">
+                <svg id="reportPieSvg" viewBox="0 0 180 180" class="pie-svg"></svg>
+              </div>
+              <ul class="pie-legend" id="reportPieLegend"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card filter-card">
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="txSearch" placeholder="Cari transaksi atau catatan...">
+            </div>
+            <div class="chip-group" id="typeFilterChips">
+              <button type="button" class="chip active" data-type="all">Semua</button>
+              <button type="button" class="chip" data-type="income">Pemasukan</button>
+              <button type="button" class="chip" data-type="expense">Pengeluaran</button>
+            </div>
+            <select id="categoryFilter" class="pill-select" aria-label="Filter kategori">
+              <option value="all">Semua Kategori</option>
+            </select>
+          </div>
+
+          <div class="full-tx-list" id="fullTxList"></div>
+        </div>
+      </main>
+
+      <!-- ===== VIEW 3: KATEGORI ===== -->
+      <main class="view" id="view-kategori">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Kategori &amp; Anggaran</h2>
+            <p class="page-sub">Atur kategori favorit dan batas anggaran bulanan agar keuangan tetap aman</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn-primary" id="btnOpenAddCategory">+ Tambah Kategori</button>
+          </div>
+        </div>
+
+        <section class="cat-section">
+          <h3 class="cat-group-title">Kategori Pengeluaran</h3>
+          <div class="cat-grid" id="expenseCatGrid"></div>
+        </section>
+
+        <section class="cat-section">
+          <h3 class="cat-group-title">Kategori Pemasukan</h3>
+          <div class="cat-grid" id="incomeCatGrid"></div>
+        </section>
+      </main>
+
+      <!-- ===== VIEW 4: PENGATURAN ===== -->
+      <main class="view" id="view-pengaturan">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Pengaturan</h2>
+            <p class="page-sub">Sesuaikan profil, target anggaran, serta kelola cadangan data lokal</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <form class="glass-card settings-card" id="profileForm">
+            <div class="card-head">
+              <h3>Profil &amp; Sapaan</h3>
+            </div>
+            <label class="field-label">
+              <span>Nama Panggilan (opsional)</span>
+              <input type="text" id="setDisplayName" class="input-field" placeholder="Contoh: Rina (kosongkan untuk 'Halo!')">
+            </label>
+            <label class="field-label">
+              <span>Pesan Motivasi Beranda</span>
+              <input type="text" id="setSubtitle" class="input-field" placeholder="Ayo catat pengeluaran hari ini ✨">
+            </label>
+            <label class="field-label">
+              <span>Target Batas Pengeluaran Bulanan (Rp)</span>
+              <input type="number" id="setMonthlyBudget" class="input-field" min="0" step="10000" placeholder="600000">
+            </label>
+            <div class="settings-btn-row">
+              <button type="submit" class="btn-primary">Simpan Perubahan</button>
+            </div>
+          </form>
+
+          <div class="glass-card settings-card">
+            <div class="card-head">
+              <h3>Cadangan &amp; Data</h3>
+            </div>
+            <p class="settings-desc">Semua catatan tersimpan aman secara lokal di browser/perangkat kamu (<code>localStorage</code>). Kamu bisa mencadangkan atau memulihkan data kapan saja.</p>
+            <div class="data-actions">
+              <button type="button" class="btn-soft" id="btnExportJson">Export Backup JSON</button>
+              <button type="button" class="btn-soft" id="btnExportCsvSettings">Export Laporan CSV</button>
+              <label class="btn-soft file-label">
+                Import Backup JSON
+                <input type="file" id="importJsonInput" accept="application/json" hidden>
+              </label>
+              <button type="button" class="btn-soft" id="btnInstallPwa" hidden>Pasang ke Layar Utama</button>
+            </div>
+            <div class="danger-zone">
+              <button type="button" class="btn-outline" id="btnResetDemo">Reset ke Data Contoh</button>
+              <button type="button" class="btn-danger" id="btnClearAll">Hapus Semua Data</button>
+            </div>
+          </div>
+
+          <div class="glass-card settings-card settings-about">
+            <img src="assets/logo-axolotl.png" alt="Logo Axolotl Finance" class="about-logo">
+            <div>
+              <h3>Axolotl Finance v1.0</h3>
+              <p class="settings-desc">Catatan keuangan pastel bertema axolotl dengan HTML, CSS, JavaScript murni, dan aset siap pakai (offline &amp; PWA-ready).</p>
+              <p class="settings-tip">Tips Android: Buka lewat Chrome lalu pilih <strong>Tambahkan ke layar utama</strong> agar tampil seperti aplikasi biasa.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========== FLOATING BOTTOM NAVIGATION DOCK ========== -->
+      <div class="bottom-dock-wrap">
+        <nav class="bottom-dock" aria-label="Navigasi Bawah">
+          <button type="button" class="dock-btn active" data-nav="beranda">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.71 2.29a1 1 0 0 0-1.42 0l-8 8A1 1 0 0 0 4 12h1v8a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5h2v5a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-8h1a1 1 0 0 0 .71-1.71z"/></svg>
+            <span>Beranda</span>
+          </button>
+          <button type="button" class="dock-btn" data-nav="laporan">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="11" width="4" height="9" rx="1.5"/><rect x="10" y="6" width="4" height="14" rx="1.5"/><rect x="16" y="13" width="4" height="7" rx="1.5"/></svg>
+            <span>Laporan</span>
+          </button>
+          <button type="button" class="dock-btn" data-nav="kategori">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM7.5 9A1.5 1.5 0 1 1 9 7.5 1.5 1.5 0 0 1 7.5 9z"/></svg>
+            <span>Kategori</span>
+          </button>
+          <button type="button" class="dock-btn" data-nav="pengaturan">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94a7.96 7.96 0 0 0 .06-.94 7.96 7.96 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.18 7.18 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.41h-3.84a.49.49 0 0 0-.49.41l-.36 2.54c-.58.23-1.12.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.96 7.96 0 0 0-.06.94 7.96 7.96 0 0 0 .06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.43.34.68.22l2.31-.93c.5.39 1.05.71 1.63.94l.36 2.54c.05.24.25.41.49.41h3.84c.24 0 .44-.17.49-.41l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96c.25.1.54 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/></svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: TAMBAH / EDIT TRANSAKSI ========== -->
+  <div class="modal-backdrop" id="txModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+      <div class="modal-head">
+        <h3 id="txModalTitle">Tambah Transaksi</h3>
+        <button type="button" class="modal-close" data-close="txModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="txForm">
+        <input type="hidden" id="txId">
+        <div class="type-toggle">
+          <button type="button" class="toggle-opt" data-tx-type="income">Pemasukan</button>
+          <button type="button" class="toggle-opt active" data-tx-type="expense">Pengeluaran</button>
+        </div>
+
+        <label class="field-label">
+          <span>Judul Transaksi</span>
+          <input type="text" id="txTitle" class="input-field" placeholder="Contoh: Makan Siang" required maxlength="60">
+        </label>
+
+        <label class="field-label">
+          <span>Nominal (Rp)</span>
+          <input type="number" id="txAmount" class="input-field input-amount" placeholder="15000" min="1" step="100" required>
+        </label>
+
+        <div class="quick-amounts">
+          <button type="button" class="qa-chip" data-qa="10000">+10rb</button>
+          <button type="button" class="qa-chip" data-qa="25000">+25rb</button>
+          <button type="button" class="qa-chip" data-qa="50000">+50rb</button>
+          <button type="button" class="qa-chip" data-qa="100000">+100rb</button>
+        </div>
+
+        <label class="field-label">
+          <span>Kategori</span>
+          <select id="txCategory" class="input-field" required></select>
+        </label>
+
+        <div class="two-col-fields">
+          <label class="field-label">
+            <span>Tanggal</span>
+            <input type="date" id="txDate" class="input-field" required>
+          </label>
+          <label class="field-label">
+            <span>Jam</span>
+            <input type="time" id="txTime" class="input-field" required>
+          </label>
+        </div>
+
+        <label class="field-label">
+          <span>Catatan (opsional)</span>
+          <input type="text" id="txNote" class="input-field" placeholder="Keterangan tambahan..." maxlength="120">
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-danger" id="txDeleteBtn" hidden>Hapus</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-soft" data-close="txModal">Batal</button>
+            <button type="submit" class="btn-primary">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: TAMBAH / EDIT KATEGORI ========== -->
+  <div class="modal-backdrop" id="catModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+      <div class="modal-head">
+        <h3 id="catModalTitle">Tambah Kategori</h3>
+        <button type="button" class="modal-close" data-close="catModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="catForm">
+        <input type="hidden" id="catId">
+        <div class="type-toggle">
+          <button type="button" class="toggle-opt active" data-cat-type="expense">Pengeluaran</button>
+          <button type="button" class="toggle-opt" data-cat-type="income">Pemasukan</button>
+        </div>
+
+        <label class="field-label">
+          <span>Nama Kategori</span>
+          <input type="text" id="catName" class="input-field" placeholder="Contoh: Hobi & Game" required maxlength="32">
+        </label>
+
+        <label class="field-label" id="catBudgetWrap">
+          <span>Target Anggaran Bulanan (Rp, opsional)</span>
+          <input type="number" id="catBudget" class="input-field" placeholder="0 (tanpa batas)" min="0" step="5000">
+        </label>
+
+        <div class="field-label">
+          <span>Pilih Ikon</span>
+          <div class="picker-grid" id="iconPicker"></div>
+        </div>
+
+        <div class="field-label">
+          <span>Pilih Warna Pastel</span>
+          <div class="color-picker" id="colorPicker"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-danger" id="catDeleteBtn" hidden>Hapus</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-soft" data-close="catModal">Batal</button>
+            <button type="submit" class="btn-primary">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: KONFIRMASI ========== -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">Konfirmasi</h3>
+      <p id="confirmMessage" class="confirm-text"></p>
+      <div class="modal-footer-right">
+        <button type="button" class="btn-soft" data-close="confirmModal">Batal</button>
+        <button type="button" class="btn-danger" id="confirmOkBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

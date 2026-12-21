@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84a3ee"/>
+      <stop offset="28%" stop-color="#a6c1f8"/>
+      <stop offset="56%" stop-color="#d8e4ff"/>
+      <stop offset="82%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#d9e5fd"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="38%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#cfe0ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#9cb9f5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="92%" cy="10%" r="42%">
+      <stop offset="0%" stop-color="#e5ecff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#b9d0fb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coralSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6985cb" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#9cb6ee" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="coralPale" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94aee9" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#d0dffd" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="bottomWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b7ccf8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#9cb7f0" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#7c9be3" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="bottomWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cad9fb" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#87a4e7" stop-opacity="0.30"/>
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="bigBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="960" fill="url(#ocean)"/>
+  <rect width="1440" height="960" fill="url(#sunGlow)"/>
+  <rect width="1440" height="960" fill="url(#rightGlow)"/>
+
+  <!-- Soft blurred light beams -->
+  <g filter="url(#bigBlur)">
+    <polygon points="290,-20 490,-20 350,480 120,480" fill="url(#rayGrad)"/>
+    <polygon points="560,-20 790,-20 610,440 370,440" fill="url(#rayGrad)"/>
+    <polygon points="890,-20 1090,-20 960,460 760,460" fill="url(#rayGrad)"/>
+  </g>
+
+  <!-- Subtle organic coral branches rising behind right panel -->
+  <path d="M1018 320 C1018 265 1030 220 1020 175 C1012 140 1038 122 1054 148 C1068 172 1058 212 1068 232 C1084 198 1110 155 1134 166 C1154 176 1132 222 1112 248 C1142 232 1172 228 1180 250 C1188 272 1142 288 1112 310 L1080 350 Z" fill="url(#coralSoft)"/>
+  <path d="M1330 260 C1320 200 1300 158 1318 138 C1336 118 1360 152 1368 188 C1382 140 1402 90 1428 96 C1448 102 1448 158 1435 205 L1440 310 Z" fill="url(#coralPale)" filter="url(#softBlur)"/>
+  <path d="M1360 960 C1355 880 1320 825 1305 785 C1292 752 1318 730 1338 756 C1356 780 1366 825 1378 852 C1392 800 1412 740 1436 742 C1450 744 1450 820 1446 960 Z" fill="url(#coralPale)"/>
+
+  <!-- Bottom soft rolling underwater waves -->
+  <path d="M0 865 C180 835 330 895 520 875 C730 852 890 808 1085 832 C1245 852 1345 772 1440 765 L1440 960 L0 960 Z" fill="url(#bottomWave1)"/>
+  <path d="M0 910 C220 875 410 925 650 892 C880 860 1070 860 1265 820 C1340 804 1400 812 1440 802 L1440 960 L0 960 Z" fill="url(#bottomWave2)"/>
+
+  <!-- Translucent bokeh bubbles -->
+  <g filter="url(#softBlur)" opacity="0.5">
+    <circle cx="330" cy="68" r="28" fill="#ffffff" opacity="0.32"/>
+    <circle cx="485" cy="36" r="22" fill="#e5edff" opacity="0.45"/>
+    <circle cx="710" cy="54" r="30" fill="#ffffff" opacity="0.36"/>
+    <circle cx="1160" cy="70" r="34" fill="#ffffff" opacity="0.28"/>
+    <circle cx="1310" cy="68" r="24" fill="#eef3ff" opacity="0.4"/>
+    <circle cx="1290" cy="585" r="22" fill="#ffffff" opacity="0.34"/>
+  </g>
+  <g opacity="0.65">
+    <circle cx="390" cy="112" r="9" fill="#ffffff" opacity="0.28"/>
+    <circle cx="435" cy="84" r="5" fill="#ffffff" opacity="0.38"/>
+    <circle cx="910" cy="86" r="11" fill="#ffffff" opacity="0.26"/>
+    <circle cx="1215" cy="138" r="8" fill="#ffffff" opacity="0.32"/>
+    <circle cx="1392" cy="242" r="12" fill="#ffffff" opacity="0.24"/>
+    <circle cx="1220" cy="645" r="9" fill="#ffffff" opacity="0.28"/>
+    <circle cx="1352" cy="895" r="14" fill="#ffffff" opacity="0.24"/>
+    <circle cx="348" cy="852" r="11" fill="#ffffff" opacity="0.25"/>
+  </g>
+</svg>
