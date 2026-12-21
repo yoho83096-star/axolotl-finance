@@ -1,4 +1,4 @@
-const CACHE_NAME = 'axolotl-finance-v2';
+const CACHE_NAME = 'axolotl-finance-v3';
 const ASSETS = [
   './',
   './index.html',
